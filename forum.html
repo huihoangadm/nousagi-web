@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diễn đàn Nousagi</title>
+<meta name="theme-color" content="#0b0a12">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0a12;--panel:#151320;--panel2:#1b1829;--line:#2a2540;--line2:#3a3356;--txt:#eeeaf8;--mut:#9d96b8;--gold:#ffc24a;--crim:#ff3d6e;--vio:#8b5cf6;--cyan:#38d9f5;--ok:#4ade80}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font:15px/1.65 "Be Vietnam Pro",system-ui,sans-serif;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(900px 500px at 85% -10%,rgba(255,61,110,.13),transparent 60%),radial-gradient(800px 600px at -10% 30%,rgba(139,92,246,.10),transparent 60%)}
+a{color:var(--cyan);text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.top{position:sticky;top:0;z-index:50;height:60px;display:flex;align-items:center;gap:10px;padding:0 14px;background:rgba(11,10,18,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.logo{font-weight:900;font-size:18px;background:linear-gradient(90deg,var(--gold),var(--crim));-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.sp{flex:1}
+.btn{height:38px;padding:0 14px;border-radius:10px;font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:6px;background:var(--panel2);border:1px solid var(--line2);white-space:nowrap}
+.btn:hover{border-color:var(--vio)}
+.btn.pri{background:linear-gradient(135deg,#5865f2,#7a5cf0);border:0;color:#fff}
+.btn.gold{background:linear-gradient(135deg,var(--gold),#ff9d2e);color:#241500;border:0}
+.btn.danger{color:#ff8aa5}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.wrap{position:relative;z-index:1;max-width:820px;margin:0 auto;padding:18px 14px 80px}
+h1{font-size:26px;font-weight:900;margin:6px 0 4px}
+.sub{color:var(--mut);margin-bottom:14px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{padding:7px 14px;border-radius:99px;background:var(--panel);border:1px solid var(--line);font-weight:600;font-size:14px;white-space:nowrap;color:var(--mut)}
+.tab.on{background:rgba(139,92,246,.18);border-color:var(--vio);color:var(--txt)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+a.card{display:block;color:inherit}
+a.card:hover{border-color:var(--line2);background:var(--panel2)}
+.pt{font-weight:700;font-size:16px;word-break:break-word}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;color:var(--mut);font-size:13px;margin-top:4px}
+.av{width:22px;height:22px;border-radius:50%;background:var(--line2);object-fit:cover;flex:none}
+.av.lg{width:32px;height:32px}
+.cat{font-size:11px;font-weight:800;padding:2px 9px;border-radius:99px;background:rgba(255,194,74,.14);color:var(--gold);letter-spacing:.3px}
+.body{white-space:pre-wrap;word-break:break-word;margin:12px 0}
+input,textarea,select{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;color:var(--txt);font:inherit;padding:10px 12px;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--vio);box-shadow:0 0 0 3px rgba(139,92,246,.2)}
+textarea{min-height:110px;resize:vertical}
+label{display:block;font-size:13px;font-weight:700;color:var(--mut);margin:10px 0 4px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.cnt{font-size:12px;color:var(--mut);margin-left:auto}
+.msg{padding:10px 14px;border-radius:10px;margin-bottom:10px;font-size:14px}
+.msg.err{background:rgba(255,61,110,.12);border:1px solid rgba(255,61,110,.4);color:#ffb3c6}
+.msg.ok{background:rgba(74,222,128,.1);border:1px solid rgba(74,222,128,.35);color:#a7f3c4}
+.empty{text-align:center;color:var(--mut);padding:36px 10px}
+.cm{border-top:1px solid var(--line);padding:12px 0}
+.cm:first-child{border-top:0}
+.cm .body{margin:6px 0 0}
+.who{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut)}
+.who b{color:var(--txt)}
+.me{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;max-width:44vw;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<div class="top">
+  <a href="index.html" class="logo">🐰 NOUSAGI</a>
+  <a href="index.html" class="btn">Wiki</a>
+  <span class="sp"></span>
+  <div id="auth"></div>
+</div>
+<div class="wrap" id="app"><div class="empty">Đang tải…</div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* ============ CẤU HÌNH ============ */
+const SUPABASE_URL = "https://hqtawagwlqtfcvydpilz.supabase.co";
+const SUPABASE_KEY = "sb_publishable_w_ZJqVmd7AvwomsRappTbA_gLG2t5ES"; // khoá công khai, an toàn để đặt trên web
+const CATS = {chung:"Chung","huong-dan":"Hướng dẫn","gop-y":"Góp ý","mua-ban":"Mua bán"};
+const PAGE = 20, COOLDOWN_MS = 30000;
+
+/* ============ TIỆN ÍCH ============ */
+const $ = s => document.querySelector(s);
+function el(tag, props, ...kids){
+  const e = document.createElement(tag);
+  for(const k in (props||{})){
+    if(k==="class") e.className = props[k];
+    else if(k==="text") e.textContent = props[k];
+    else if(k.startsWith("on")) e.addEventListener(k.slice(2), props[k]);
+    else e.setAttribute(k, props[k]);
+  }
+  kids.flat().forEach(c => { if(c!=null) e.append(c.nodeType ? c : document.createTextNode(c)); });
+  return e;
+}
+function ago(iso){
+  const s = (Date.now()-new Date(iso))/1000;
+  if(s<60) return "vừa xong";
+  if(s<3600) return Math.floor(s/60)+" phút trước";
+  if(s<86400) return Math.floor(s/3600)+" giờ trước";
+  if(s<2592000) return Math.floor(s/86400)+" ngày trước";
+  return new Date(iso).toLocaleDateString("vi-VN");
+}
+function avatar(url, cls){
+  // chỉ nhận ảnh từ CDN của Discord
+  const ok = typeof url==="string" && /^https:\/\/cdn\.discordapp\.com\//.test(url);
+  return el("img",{class:"av "+(cls||""), src: ok?url:"data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==", alt:""});
+}
+function flash(msg, type){
+  const box = $("#flash"); if(!box) return;
+  box.className = "msg "+(type||"err"); box.textContent = msg; box.classList.remove("hide");
+  box.scrollIntoView({block:"nearest"});
+}
+function cooldownLeft(){
+  const t = +localStorage.getItem("nf_last")||0;
+  return Math.max(0, COOLDOWN_MS-(Date.now()-t));
+}
+function friendlyErr(e){
+  const m = (e && e.message) || "Lỗi không xác định";
+  if(/row-level security|violates/i.test(m)) return "Nội dung không hợp lệ hoặc bạn chưa đăng nhập.";
+  if(/check constraint/i.test(m)) return "Tiêu đề 5–120 ký tự, nội dung 10–5000 ký tự (bình luận 1–1000).";
+  return m;
+}
+
+/* ============ SUPABASE ============ */
+let sb, user = null;
+function init(){
+  if(!window.supabase){ $("#app").replaceChildren(el("div",{class:"msg err",text:"Không tải được thư viện Supabase. Kiểm tra mạng rồi tải lại trang."})); return; }
+  sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  sb.auth.onAuthStateChange((ev, session) => {
+    const prev = user && user.id;
+    user = session ? session.user : null;
+    renderAuth();
+    if(ev==="INITIAL_SESSION" || (user&&user.id)!==prev) route();
+  });
+}
+async function login(){
+  const {error} = await sb.auth.signInWithOAuth({provider:"discord", options:{redirectTo: location.origin+location.pathname, scopes:"identify"}});
+  if(error) flash(error.message);
+}
+async function logout(){ await sb.auth.signOut(); }
+function meta(u){ const m=u.user_metadata||{}; return {name:m.full_name||m.name||m.user_name||"Người dùng", avatar:m.avatar_url||""}; }
+function renderAuth(){
+  const box = $("#auth"); box.replaceChildren();
+  if(user){
+    const m = meta(user);
+    box.append(el("div",{class:"row",style:"margin:0"}, el("span",{class:"me"}, avatar(m.avatar,"lg"), m.name), el("button",{class:"btn",onclick:logout,text:"Thoát"})));
+  } else {
+    box.append(el("button",{class:"btn pri",onclick:login,text:"Đăng nhập Discord"}));
+  }
+}
+
+/* ============ ĐIỀU HƯỚNG ============ */
+function route(){
+  if(!sb) return;
+  const h = location.hash.slice(1);
+  let m;
+  if((m = h.match(/^p\/(\d+)$/))) return viewPost(+m[1]);
+  if(h==="new") return viewNew();
+  const c = h.startsWith("c/") ? h.slice(2) : "";
+  return viewList(CATS[c] ? c : "");
+}
+addEventListener("hashchange", route);
+
+/* ============ DANH SÁCH ============ */
+async function viewList(cat){
+  const app = $("#app");
+  app.replaceChildren(
+    el("h1",{text:"Diễn đàn Nousagi"}),
+    el("p",{class:"sub",text:"Hỏi đáp, chia sẻ cách chơi, góp ý cho bot."}),
+    el("div",{id:"flash",class:"hide"}),
+    el("div",{class:"row",style:"margin:0 0 10px"}, el("a",{class:"btn gold",href:"#new",text:"＋ Viết bài"})),
+    el("div",{class:"tabs"}, [["", "Tất cả"], ...Object.entries(CATS)].map(([k,v]) => el("a",{class:"tab"+(k===cat?" on":""),href:k?"#c/"+k:"#",text:v}))),
+    el("div",{id:"list"}, el("div",{class:"empty",text:"Đang tải…"}))
+  );
+  let from = 0;
+  const list = $("#list");
+  async function load(){
+    let q = sb.from("posts").select("id,category,title,author_name,author_avatar,created_at,comments(count)").order("created_at",{ascending:false}).range(from, from+PAGE-1);
+    if(cat) q = q.eq("category",cat);
+    const {data, error} = await q;
+    if(from===0) list.replaceChildren();
+    list.querySelector(".more")?.remove();
+    if(error){ flash(friendlyErr(error)); return; }
+    if(from===0 && !data.length){ list.append(el("div",{class:"empty",text:"Chưa có bài nào. Hãy là người đầu tiên!"})); return; }
+    data.forEach(p => list.append(el("a",{class:"card",href:"#p/"+p.id},
+      el("div",{class:"pt",text:p.title}),
+      el("div",{class:"meta"}, el("span",{class:"cat",text:CATS[p.category]||p.category}), avatar(p.author_avatar), p.author_name, "· "+ago(p.created_at), "· 💬 "+((p.comments&&p.comments[0]&&p.comments[0].count)||0)))));
+    if(data.length===PAGE){ list.append(el("div",{class:"row more",style:"justify-content:center"}, el("button",{class:"btn",text:"Xem thêm",onclick:()=>{from+=PAGE;load();}}))); }
+  }
+  load();
+}
+
+/* ============ VIẾT BÀI ============ */
+function viewNew(){
+  const app = $("#app");
+  if(!user){
+    app.replaceChildren(el("h1",{text:"Viết bài"}), el("div",{class:"card"}, el("p",{text:"Bạn cần đăng nhập bằng Discord để viết bài."}), el("div",{class:"row"}, el("button",{class:"btn pri",onclick:login,text:"Đăng nhập Discord"}))));
+    return;
+  }
+  const cat = el("select",{}, Object.entries(CATS).map(([k,v]) => el("option",{value:k,text:v})));
+  const title = el("input",{maxlength:"120",placeholder:"Tiêu đề (5–120 ký tự)"});
+  const body = el("textarea",{maxlength:"5000",placeholder:"Nội dung (10–5000 ký tự)"});
+  const cnt = el("span",{class:"cnt",text:"0/5000"});
+  body.addEventListener("input",()=>cnt.textContent=body.value.length+"/5000");
+  const btn = el("button",{class:"btn gold",text:"Đăng bài"});
+  btn.addEventListener("click", async ()=>{
+    const t = title.value.trim(), b = body.value.trim();
+    if(t.length<5||t.length>120) return flash("Tiêu đề phải từ 5 đến 120 ký tự.");
+    if(b.length<10) return flash("Nội dung phải có ít nhất 10 ký tự.");
+    const left = cooldownLeft();
+    if(left>0) return flash("Bạn đăng quá nhanh, đợi thêm "+Math.ceil(left/1000)+" giây.");
+    btn.disabled = true;
+    const {data, error} = await sb.from("posts").insert({category:cat.value,title:t,body:b,user_id:user.id}).select("id").single();
+    btn.disabled = false;
+    if(error) return flash(friendlyErr(error));
+    localStorage.setItem("nf_last", Date.now());
+    location.hash = "p/"+data.id;
+  });
+  app.replaceChildren(
+    el("a",{href:"#",text:"← Quay lại"}), el("h1",{text:"Viết bài mới"}),
+    el("div",{id:"flash",class:"hide"}),
+    el("div",{class:"card"}, el("label",{text:"Danh mục"}), cat, el("label",{text:"Tiêu đề"}), title, el("label",{text:"Nội dung"}), body, el("div",{class:"row"}, btn, cnt))
+  );
+}
+
+/* ============ XEM BÀI ============ */
+async function viewPost(id){
+  const app = $("#app");
+  app.replaceChildren(el("div",{class:"empty",text:"Đang tải…"}));
+  const [{data:p, error}, {data:cms}] = await Promise.all([
+    sb.from("posts").select("*").eq("id",id).maybeSingle(),
+    sb.from("comments").select("*").eq("post_id",id).order("created_at",{ascending:true})
+  ]);
+  if(error || !p){ app.replaceChildren(el("a",{href:"#",text:"← Quay lại"}), el("div",{class:"empty",text:"Không tìm thấy bài viết."})); return; }
+  const mine = user && user.id===p.user_id;
+  const delPost = el("button",{class:"btn danger",text:"Xoá bài",onclick:async()=>{
+    if(!confirm("Xoá bài viết này?")) return;
+    const {error} = await sb.from("posts").delete().eq("id",id);
+    if(error) return flash(friendlyErr(error));
+    location.hash = "";
+  }});
+  const cmBox = el("div",{id:"cms"});
+  function drawComments(arr){
+    cmBox.replaceChildren();
+    if(!arr.length) cmBox.append(el("div",{class:"empty",text:"Chưa có bình luận."}));
+    arr.forEach(c => {
+      const own = user && user.id===c.user_id;
+      cmBox.append(el("div",{class:"cm"},
+        el("div",{class:"who"}, avatar(c.author_avatar), el("b",{text:c.author_name}), "· "+ago(c.created_at),
+          own ? el("button",{class:"btn danger",style:"height:26px;padding:0 8px;font-size:12px;margin-left:auto",text:"Xoá",onclick:async()=>{
+            if(!confirm("Xoá bình luận này?")) return;
+            const {error} = await sb.from("comments").delete().eq("id",c.id);
+            if(error) return flash(friendlyErr(error));
+            arr = arr.filter(x=>x.id!==c.id); drawComments(arr);
+          }}) : null),
+        el("div",{class:"body",text:c.body})));
+    });
+  }
+  let cmList = cms||[];
+  drawComments(cmList);
+
+  const form = el("div");
+  if(user){
+    const ta = el("textarea",{maxlength:"1000",placeholder:"Viết bình luận…",style:"min-height:70px"});
+    const send = el("button",{class:"btn pri",text:"Gửi"});
+    send.addEventListener("click", async ()=>{
+      const b = ta.value.trim();
+      if(!b) return;
+      const left = cooldownLeft();
+      if(left>0) return flash("Bạn gửi quá nhanh, đợi thêm "+Math.ceil(left/1000)+" giây.");
+      send.disabled = true;
+      const {data, error} = await sb.from("comments").insert({post_id:id,body:b,user_id:user.id}).select("*").single();
+      send.disabled = false;
+      if(error) return flash(friendlyErr(error));
+      localStorage.setItem("nf_last", Date.now());
+      cmList = [...cmList, data]; drawComments(cmList); ta.value = "";
+    });
+    form.append(ta, el("div",{class:"row"}, send));
+  } else {
+    form.append(el("button",{class:"btn pri",onclick:login,text:"Đăng nhập Discord để bình luận"}));
+  }
+
+  app.replaceChildren(
+    el("a",{href:"#",text:"← Quay lại"}),
+    el("div",{id:"flash",class:"hide",style:"margin-top:10px"}),
+    el("div",{class:"card",style:"margin-top:10px"},
+      el("span",{class:"cat",text:CATS[p.category]||p.category}),
+      el("h1",{style:"font-size:22px;word-break:break-word",text:p.title}),
+      el("div",{class:"who"}, avatar(p.author_avatar,"lg"), el("b",{text:p.author_name}), "· "+ago(p.created_at), mine ? el("span",{style:"margin-left:auto"},delPost) : null),
+      el("div",{class:"body",text:p.body})),
+    el("h2",{style:"font-size:17px;margin:18px 0 6px",text:"Bình luận"}),
+    el("div",{class:"card"}, cmBox, el("div",{style:"margin-top:10px"}, form))
+  );
+}
+
+init();
+</script>
+</body>
+</html>
